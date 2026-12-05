@@ -10,6 +10,13 @@ An offline AAC board for children who are minimally speaking or non-speaking. It
 
 To install it, copy the APK to the tablet and open it, allowing "Install unknown apps" for your file manager. If the tablet is connected by USB, `adb install app-debug.apk` also works.
 
+## Languages and setup
+
+- **Languages:** the board comes in English, Hindi, Tamil, Telugu, Kannada and Malayalam. You can also show a second language under each word. All the translations are in one `TR` table near the top of `index.html`. They are a starting point: have a native speaker check them, and caregivers can edit any word in the app.
+- **First-run setup:** on first launch the app asks for the main and second language, the voice and speed, the child's name, the board size (Starter, Growing or Full) and how the buttons look. A caregiver can run it again from Settings.
+- **Customization (caregiver mode, then Settings):** labels above, below or hidden; UPPERCASE; text size; colour-coded, plain or high-contrast colours; theme; hold-to-select; ignoring repeat taps; whether each word is spoken on tap; and backup and restore.
+- **Board size and motor planning:** a smaller board hides words without moving anything. As the board grows, new words fill the empty spots.
+
 ## How it works
 
 | Piece | File |

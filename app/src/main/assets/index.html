@@ -8,9 +8,9 @@
 /* VOICE: calm and quiet; a child's tool, with no decoration
    IDEA: a laminated communication book whose colour-coded cards never move
    PICTURE: the word grid itself, edge to edge, under a sentence strip
-   COLOUR+TYPE: white board, modified Fitzgerald key tints, Atkinson Hyperlegible
-   LAYOUT: strip on top, a fixed 8x5 grid fills the screen, caregiver tools behind a hold-to-unlock */
-:root{color-scheme:light dark;
+   COLOUR+TYPE: white board, modified Fitzgerald key tints, Atkinson Hyperlegible with system Indic fallbacks
+   LAYOUT: strip on top, fixed 8x5 grid fills the screen; setup and caregiver tools layer over it */
+:root{color-scheme:light dark;--ts:1;
 --bg:light-dark(#ffffff,#121418);--panel:light-dark(#ffffff,#1b1e24);--ink:light-dark(#16181d,#eef0f3);--mut:light-dark(#5b6170,#a3a9b6);
 --line:light-dark(#d6d9e0,#323844);--acc:light-dark(#1b5fd1,#7fb0ff);--edge:light-dark(rgb(0 0 0/.13),rgb(0 0 0/.55));
 --pron:light-dark(#fff0a3,#4a4216);--verb:light-dark(#cdeebd,#21402a);--desc:light-dark(#cfe2fb,#1d3452);--noun:light-dark(#ffd8b0,#4d3119);
@@ -18,14 +18,17 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 'Atkinson Hyperlegible',system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden;
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 'Atkinson Hyperlegible','Noto Sans',system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden;
  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 .k-pron{--c:var(--pron)}.k-verb{--c:var(--verb)}.k-desc{--c:var(--desc)}.k-noun{--c:var(--noun)}.k-soc{--c:var(--soc)}.k-q{--c:var(--q)}.k-neg{--c:var(--neg)}.k-fold{--c:var(--fold)}.k-back{--c:var(--back)}
+body.col-plain .cell,body.col-plain .chip,body.col-plain .mini i.on{--c:light-dark(#f1f3f6,#232730)}
+body.col-contrast{--bg:#000;--panel:#000;--ink:#fff;--mut:#e6e6e6;--line:#fff;--edge:#ffd400;--acc:#ffd400}
+body.col-contrast .cell,body.col-contrast .chip{--c:#000}body.col-contrast .cell{border-width:3px}
 .bar{display:flex;gap:8px;padding:10px;background:var(--panel);border-bottom:1px solid var(--line)}
 .strip{flex:1;min-height:clamp(64px,11vh,96px);display:flex;align-items:center;gap:6px;overflow-x:auto;border:2px solid var(--line);border-radius:14px;background:var(--bg);padding:6px 10px;text-align:left;font:inherit;color:inherit;cursor:pointer}
 .strip.say{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent)}
 .words{display:flex;gap:6px}
-.chip{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:56px;height:clamp(50px,9vh,80px);padding:2px 8px;border-radius:10px;background:var(--c);font-size:14px;font-weight:700;flex:none;white-space:nowrap}
+.chip{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:56px;height:clamp(50px,9vh,80px);padding:2px 8px;border-radius:10px;background:var(--c);border:1px solid var(--edge);font-size:14px;font-weight:700;flex:none;white-space:nowrap}
 .chip b{font-size:clamp(20px,4vh,34px);font-weight:400;line-height:1.1}
 .chip img{height:58%;border-radius:6px}
 .hint{color:var(--mut);font-size:17px}
@@ -35,37 +38,62 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 'Atkinson Hype
 .ring{position:absolute;left:0;bottom:0;height:6px;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:left}
 .lock.holding{opacity:1}.lock.holding .ring{transition:transform 2s linear;transform:scaleX(1)}
 .care{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;background:light-dark(#fff4cc,#3a3214);font-size:15px}
+body.col-contrast .care{background:#222}
 .care[hidden]{display:none}.care small{color:var(--mut);flex-basis:100%}
 .sp{flex:1}
 .grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:clamp(5px,1.1vmin,10px);padding:clamp(8px,1.4vmin,14px)}
 .cell{position:relative;container-type:size;border:2px solid var(--edge);border-radius:clamp(8px,1.4vmin,16px);background:var(--c,var(--panel));color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2%;padding:4%;font:inherit;cursor:pointer;box-shadow:0 3px 0 var(--edge)}
 .cell:active{translate:0 3px;box-shadow:none}
-.k-fold::before{content:'';position:absolute;top:-2px;left:10%;width:38%;height:10%;min-height:6px;background:var(--fold);border:2px solid var(--edge);border-bottom:0;border-radius:8px 8px 0 0;transform:translateY(-75%)}
-.sym{font-size:min(44cqh,46cqw);line-height:1;display:grid;place-items:center;height:56cqh}
+.cell.pressing{outline:5px solid var(--acc);outline-offset:-2px}
+.k-fold::before{content:'';position:absolute;top:-2px;left:10%;width:38%;height:10%;min-height:6px;background:var(--c);border:2px solid var(--edge);border-bottom:0;border-radius:8px 8px 0 0;transform:translateY(-75%)}
+.sym{font-size:min(42cqh,46cqw);line-height:1;display:grid;place-items:center;height:52cqh}
 .sym img{max-height:100%;max-width:88cqw;border-radius:8px;object-fit:cover}
-.lbl{font-weight:700;font-size:clamp(11px,min(17cqh,16cqw),28px);line-height:1.05;text-align:center;overflow-wrap:anywhere}
-.gap{border:0;background:none}
+.lbl{font-weight:700;font-size:calc(clamp(10px,min(15cqh,15cqw),28px)*var(--ts));line-height:1.08;text-align:center;overflow-wrap:anywhere}
+.lbl small{display:block;font-weight:400;font-size:.74em;color:var(--mut);margin-top:1px}
+body.lbl-above .cell{flex-direction:column-reverse}
+body.lbl-none .grid .lbl{display:none}body.lbl-none .grid .sym{height:80cqh;font-size:min(62cqh,64cqw)}
+.gap{border:0;background:none;box-shadow:none}
 .add{background:transparent;border:2px dashed var(--line);box-shadow:none;color:var(--mut)}
 .add .lbl{font-size:30cqh;font-weight:400}
-.hid{opacity:.45;border-style:dashed}
-.cell:focus-visible,.tool:focus-visible,.strip:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-dialog{border:0;border-radius:18px;padding:0;width:min(470px,94vw);max-height:92dvh;background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgb(0 0 0/.35)}
+.hid{opacity:.4;border-style:dashed}
+.cell:focus-visible,.tool:focus-visible,.strip:focus-visible,.btn:focus-visible,.tile:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,94vw);max-height:92dvh;overflow:auto;background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgb(0 0 0/.35)}
 dialog::backdrop{background:rgb(0 0 0/.45)}
 form{padding:20px;display:grid;gap:12px;-webkit-user-select:text;user-select:text}
+h1{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.1;text-wrap:balance}
 h2{margin:0;font-size:22px}
+h3{margin:14px 0 0;font-size:15px;color:var(--mut);border-top:1px solid var(--line);padding-top:14px}
 label{display:grid;gap:4px;font-weight:700;font-size:14px}
-input,select{font:16px 'Atkinson Hyperlegible',system-ui,sans-serif;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+input,select,textarea{font:16px 'Atkinson Hyperlegible','Noto Sans',system-ui,sans-serif;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
 input[type=range]{padding:0;border:0;background:none}
-.chk{display:flex;align-items:center;gap:10px;font-weight:400;font-size:15px}.chk input{min-height:0;width:22px;height:22px}
+.chk{display:flex;align-items:center;gap:10px;font-weight:400;font-size:15px}.chk input{min-height:0;width:22px;height:22px;flex:none}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:700 15px 'Atkinson Hyperlegible',system-ui,sans-serif;cursor:pointer}
 .pri{background:var(--acc);color:light-dark(#fff,#0b1220);border-color:transparent}
+body.col-contrast .pri{color:#000}
 .warn{color:light-dark(#b42318,#ff9a8f)}
+.muted{color:var(--mut);margin:0;font-size:14px;font-weight:400}
 .top{display:flex;gap:16px;align-items:center}
 .prev{width:104px;height:104px;flex:none;display:grid}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));translate:-50% 0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;font-size:15px;max-width:90vw}
+.ob{position:fixed;inset:0;z-index:30;background:var(--bg);overflow:auto;padding:max(24px,env(safe-area-inset-top)) max(5vw,16px) 24px}
+.ob[hidden]{display:none}
+.obc{width:min(720px,100%);margin:0 auto;display:flex;flex-direction:column;gap:18px;min-height:100%;-webkit-user-select:text;user-select:text}
+#obs{display:flex;flex-direction:column;gap:16px;flex:1}
+.lead{font-size:18px;margin:0;max-width:60ch}
+.dots{display:flex;gap:6px}.dots i{height:6px;flex:1;border-radius:3px;background:var(--line)}.dots i.on{background:var(--acc)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{min-height:64px;border:2px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);padding:10px 12px;text-align:left;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px;justify-content:center}
+.tile b{font-size:20px;line-height:1.15;overflow-wrap:anywhere}.tile span{color:var(--mut);font-size:14px;overflow-wrap:anywhere}
+.tile[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}
+.tiles.big{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.mini{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin-bottom:8px}.mini i{aspect-ratio:1;border-radius:3px;background:var(--line);opacity:.45}.mini i.on{background:var(--c);opacity:1;outline:1px solid var(--edge)}
+.pv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:520px}.pv .cell{aspect-ratio:1;height:auto}
+.note{background:light-dark(#fff4cc,#3a3214);border-radius:12px;padding:12px 14px;margin:0}
+body.col-contrast .note{background:#222}
+.obnav{position:sticky;bottom:0;background:var(--bg);padding:12px 0}
+.toast{position:fixed;z-index:40;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));translate:-50% 0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;font-size:15px;max-width:90vw}
 .toast.on{opacity:1}
-@media(max-width:600px){.grid{gap:3px;padding:4px}.lbl{font-size:clamp(9px,min(17cqh,16cqw),20px)}.bar{padding:6px;gap:5px}}
+@media(max-width:600px){.grid{gap:3px;padding:4px}.lbl{font-size:calc(clamp(9px,min(15cqh,15cqw),20px)*var(--ts))}.bar{padding:6px;gap:5px}.tiles{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
 @media(prefers-reduced-motion:reduce){.cell:active{translate:none}.lock.holding .ring{transition:none}.toast{transition:none}}
 </style></head><body>
 <header class="bar">
@@ -76,101 +104,291 @@ input[type=range]{padding:0;border:0;background:none}
 </header>
 <div id="care" class="care" hidden><b>Caregiver mode</b><span>Tap a button to edit it. Tap an empty slot to add a word.</span><span class="sp"></span>
  <button class="btn" id="set">Settings</button><button class="btn pri" id="done">Done</button>
- <small>Prototype: emoji stand in for symbols, so add real photos where you can. Changes are saved in this browser on this device only.</small></div>
+ <small>Emoji stand in for symbols, so add real photos where you can. Translations are a starting point: check them with a native speaker and edit any word. Everything is saved on this device only.</small></div>
 <main id="grid" class="grid" aria-label="Word buttons"></main>
 
 <dialog id="ed"><form id="edf">
  <div class="top"><div class="prev" id="prev"></div><h2 id="edt">Edit button</h2></div>
- <label>Label<input id="fl" maxlength="24" autocomplete="off"></label>
- <label id="fsw">Spoken as<input id="fs" maxlength="80" autocomplete="off" placeholder="Same as label"></label>
+ <label><span id="fll">Label</span><input id="fl" maxlength="30" autocomplete="off"></label>
+ <label id="fl2w"><span id="fl2l">Second label</span><input id="fl2" maxlength="30" autocomplete="off"></label>
+ <label id="fsw"><span id="fsl">Spoken as</span><input id="fs" maxlength="80" autocomplete="off" placeholder="Same as label"></label>
  <label>Symbol (an emoji)<input id="fy" maxlength="8" autocomplete="off"></label>
  <label>Photo (replaces the symbol)<input id="fp" type="file" accept="image/*"></label>
  <div class="row"><button type="button" class="btn" id="rmimg">Remove photo</button></div>
  <label id="fkw">Colour group<select id="fk"></select></label>
+ <label class="chk" id="ftw"><input type="checkbox" id="ft"> Show at the current board size (it normally appears on a bigger board)</label>
  <label class="chk"><input type="checkbox" id="fh"> Hide for now (the slot stays empty so nothing moves)</label>
  <div class="row"><button type="button" class="btn" id="openf">Open this folder</button><button type="button" class="btn warn" id="delb">Remove word</button><span class="sp"></span>
   <button type="button" class="btn" id="cancel">Cancel</button><button class="btn pri">Save</button></div>
 </form></dialog>
 
 <dialog id="st"><form id="stf">
- <h2>Settings</h2>
- <label>Voice<select id="sv"></select></label>
- <label>Speaking speed: <output id="sro"></output><input type="range" id="sr" min="0.5" max="1.4" step="0.05"></label>
- <label>Ignore extra taps within: <output id="sgo"></output><input type="range" id="sg" min="0" max="1500" step="50"></label>
- <label class="chk"><input type="checkbox" id="sa"> Go back to Home after picking a word in a folder</label>
- <div class="row"><button type="button" class="btn" id="test">Test voice</button><button type="button" class="btn" id="full">Full screen</button><button type="button" class="btn warn" id="reset">Reset all buttons</button></div>
- <div class="row"><span class="sp"></span><button class="btn pri">Done</button></div>
+ <div class="row"><h2>Settings</h2><span class="sp"></span><button class="btn pri">Done</button></div>
+ <h3>Language and voice</h3>
+ <label>Main language<select id="s_lang"></select></label>
+ <label>Second language under each word<select id="s_lang2"></select></label>
+ <label>Voice<select id="s_voice"></select></label>
+ <p class="muted" id="s_vnote"></p>
+ <label>Speaking speed: <output id="s_rate_o"></output><input type="range" id="s_rate" min="0.5" max="1.4" step="0.05"></label>
+ <div class="row"><button type="button" class="btn" id="s_test">Test voice</button></div>
+ <h3>Board</h3>
+ <label>Board size<select id="s_level"><option value="1">Starter: 13 core words</option><option value="2">Growing: 26 words</option><option value="3">Full: all 40 spots</option></select></label>
+ <label class="chk"><input type="checkbox" id="s_tap"> Speak each word when it's tapped</label>
+ <label class="chk"><input type="checkbox" id="s_home"> Go back to Home after picking a word in a folder</label>
+ <label>Hold to select<select id="s_hold"><option value="0">Off: select on tap</option><option value="300">Short hold (0.3 s)</option><option value="600">Medium hold (0.6 s)</option><option value="1000">Long hold (1 s)</option></select></label>
+ <label>Ignore extra taps within: <output id="s_guard_o"></output><input type="range" id="s_guard" min="0" max="1500" step="50"></label>
+ <h3>Look</h3>
+ <label>Word labels<select id="s_labels"><option value="below">Below the picture</option><option value="above">Above the picture</option><option value="none">Hidden (pictures only)</option></select></label>
+ <label>Letters<select id="s_caps"><option value="as">As written</option><option value="upper">UPPERCASE</option></select></label>
+ <label>Text size: <output id="s_ts_o"></output><input type="range" id="s_ts" min="0.8" max="1.5" step="0.05"></label>
+ <label>Colours<select id="s_colors"><option value="fitz">Colour-coded by word type</option><option value="plain">Plain, one colour</option><option value="contrast">High contrast</option></select></label>
+ <label>Theme<select id="s_theme"><option value="auto">Match the device</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+ <h3>Child</h3>
+ <label>Child's name (used by the "my name" button)<input id="s_name" maxlength="30" autocomplete="off"></label>
+ <h3>Backup and reset</h3>
+ <div class="row"><button type="button" class="btn" id="s_copy">Copy backup</button><button type="button" class="btn" id="s_rb">Restore from backup</button></div>
+ <div id="s_rw" hidden><label>Paste a backup<textarea id="s_bk" rows="4"></textarea></label><div class="row"><button type="button" class="btn pri" id="s_rgo">Restore</button></div></div>
+ <div class="row"><button type="button" class="btn" id="s_setup">Run setup again</button><button type="button" class="btn" id="full">Full screen</button><button type="button" class="btn warn" id="reset">Reset all buttons</button></div>
 </form></dialog>
+
+<section id="ob" class="ob" hidden aria-label="Setup"><div class="obc">
+ <div class="dots" id="obd"></div><div id="obs"></div>
+ <div class="row obnav"><button class="btn" id="obb" type="button">Back</button><span class="sp"></span><button class="btn" id="obskip" type="button">Skip setup</button><button class="btn pri" id="obn" type="button">Next</button></div>
+</div></section>
 <div id="toast" class="toast" role="status"></div>
 
 <script>
 {
-const KEY='talkboard.v1',N=40;
+const KEY='talkboard.v2',OLD='talkboard.v1',N=40;
+const LANGS=[{c:'en',n:'English',e:'',tag:'en-IN'},{c:'hi',n:'हिन्दी',e:'Hindi',tag:'hi-IN'},{c:'ta',n:'தமிழ்',e:'Tamil',tag:'ta-IN'},
+ {c:'te',n:'తెలుగు',e:'Telugu',tag:'te-IN'},{c:'kn',n:'ಕನ್ನಡ',e:'Kannada',tag:'kn-IN'},{c:'ml',n:'മലയാളം',e:'Malayalam',tag:'ml-IN'}];
+const OTHER=['hi','ta','te','kn','ml'];
+// English key = hi|ta|te|kn|ml. A starting point: caregivers can edit any word.
+const TR=`I=मैं|நான்|నేను|ನಾನು|ഞാൻ
+you=तुम|நீ|నువ్వు|ನೀನು|നീ
+want=चाहिए|வேண்டும்|కావాలి|ಬೇಕು|വേണം
+more=और|இன்னும்|ఇంకా|ಇನ್ನೂ|ഇനിയും
+help=मदद|உதவி|సహాయం|ಸಹಾಯ|സഹായം
+stop=रुको|நிறுத்து|ఆపు|ನಿಲ್ಲಿಸು|നിർത്തൂ
+yes=हाँ|ஆம்|అవును|ಹೌದು|അതെ
+no=नहीं|இல்லை|కాదు|ಇಲ್ಲ|ഇല്ല
+go=जाना|போ|వెళ్ళు|ಹೋಗು|പോകൂ
+like=पसंद|பிடிக்கும்|ఇష్టం|ಇಷ್ಟ|ഇഷ്ടം
+not=मत|வேண்டாம்|వద్దు|ಬೇಡ|വേണ്ട
+eat=खाना|சாப்பிடு|తిను|ತಿನ್ನು|കഴിക്കുക
+drink=पीना|குடி|తాగు|ಕುಡಿ|കുടിക്കുക
+play=खेलना|விளையாடு|ఆడు|ಆಡು|കളിക്കുക
+open=खोलो|திற|తెరువు|ತೆರೆ|തുറക്കൂ
+all done=हो गया|முடிந்தது|అయిపోయింది|ಮುಗಿಯಿತು|കഴിഞ്ഞു
+it=यह|இது|ఇది|ಇದು|ഇത്
+that=वह|அது|అది|ಅದು|അത്
+look=देखो|பார்|చూడు|ನೋಡು|നോക്കൂ
+come=आओ|வா|రా|ಬಾ|വരൂ
+get=लो|எடு|తీసుకో|ತಗೋ|എടുക്കൂ
+put=रखो|வை|పెట్టు|ಇಡು|വെക്കൂ
+turn=घुमाओ|திருப்பு|తిప్పు|ತಿರುಗಿಸು|തിരിക്കൂ
+make=बनाओ|செய்|చెయ్యి|ಮಾಡು|ഉണ്ടാക്കൂ
+big=बड़ा|பெரிய|పెద్ద|ದೊಡ್ಡ|വലിയ
+little=छोटा|சின்ன|చిన్న|ಚಿಕ್ಕ|ചെറിയ
+good=अच्छा|நல்ல|మంచి|ಒಳ್ಳೆಯ|നല്ല
+bad=बुरा|கெட்ட|చెడు|ಕೆಟ್ಟ|മോശം
+hot=गरम|சூடு|వేడి|ಬಿಸಿ|ചൂട്
+cold=ठंडा|குளிர்|చల్లని|ತಣ್ಣಗೆ|തണുപ്പ്
+in=अंदर|உள்ளே|లోపల|ಒಳಗೆ|അകത്ത്
+out=बाहर|வெளியே|బయట|ಹೊರಗೆ|പുറത്ത്
+what=क्या|என்ன|ఏమిటి|ಏನು|എന്ത്
+where=कहाँ|எங்கே|ఎక్కడ|ಎಲ್ಲಿ|എവിടെ
+Chat=बातें|பேச்சு|మాటలు|ಮಾತು|സംസാരം
+Feelings=भावनाएँ|உணர்வுகள்|భావాలు|ಭಾವನೆಗಳು|വികാരങ്ങൾ
+Food=खाना|உணவு|ఆహారం|ಊಟ|ഭക്ഷണം
+People=लोग|மக்கள்|వ్యక్తులు|ಜನರು|ആളുകൾ
+Places=जगहें|இடங்கள்|ప్రదేశాలు|ಸ್ಥಳಗಳು|സ്ഥലങ്ങൾ
+Play=खेल|விளையாட்டு|ఆటలు|ಆಟ|കളി
+Back=वापस|பின்|వెనక్కి|ಹಿಂದೆ|തിരികെ
+hello=नमस्ते|வணக்கம்|నమస్తే|ನಮಸ್ಕಾರ|ഹലോ
+bye=टाटा|டாட்டா|టాటా|ಟಾಟಾ|ടാറ്റാ
+please=कृपया|தயவுசெய்து|దయచేసి|ದಯವಿಟ್ಟು|ദയവായി
+thank you=धन्यवाद|நன்றி|ధన్యవాదాలు|ಧನ್ಯವಾದ|നന്ദി
+sorry=सॉरी|மன்னிக்கவும்|క్షమించు|ಕ್ಷಮಿಸಿ|ക്ഷമിക്കണം
+my turn=मेरी बारी|என் முறை|నా వంతు|ನನ್ನ ಸರದಿ|എന്റെ ഊഴം
+your turn=तुम्हारी बारी|உன் முறை|నీ వంతు|ನಿನ್ನ ಸರದಿ|നിന്റെ ഊഴം
+wait=एक मिनट|ஒரு நிமிடம்|ఒక్క నిమిషం|ಒಂದು ನಿಮಿಷ|ഒരു മിനിറ്റ്
+again=फिर से|மறுபடியும்|మళ్ళీ|ಮತ್ತೆ|വീണ്ടും
+okay=ठीक है|சரி|సరే|ಸರಿ|ശരി
+I don't know=मुझे नहीं पता|எனக்குத் தெரியாது|నాకు తెలియదు|ನನಗೆ ಗೊತ್ತಿಲ್ಲ|എനിക്കറിയില്ല
+look at me=मुझे देखो|என்னைப் பார்|నన్ను చూడు|ನನ್ನನ್ನು ನೋಡು|എന്നെ നോക്കൂ
+my name=मेरा नाम|என் பெயர்|నా పేరు|ನನ್ನ ಹೆಸರು|എന്റെ പേര്
+I feel=मुझे|எனக்கு|నాకు|ನನಗೆ|എനിക്ക്
+happy=खुश|சந்தோஷம்|సంతోషం|ಖುಷಿ|സന്തോഷം
+sad=उदास|சோகம்|బాధ|ದುಃಖ|സങ്കടം
+angry=गुस्सा|கோபம்|కోపం|ಕೋಪ|ദേഷ്യം
+scared=डर|பயம்|భయం|ಭಯ|പേടി
+tired=थकान|சோர்வு|అలసట|ಸುಸ್ತು|ക്ഷീണം
+hurt=दर्द|வலி|నొప్పి|ನೋವು|വേദന
+sick=बीमार|உடம்பு சரியில்லை|ఒంట్లో బాలేదు|ಹುಷಾರಿಲ್ಲ|സുഖമില്ല
+excited=उत्साहित|உற்சாகம்|ఉత్సాహం|ಉತ್ಸಾಹ|ആവേശം
+calm=शांत|அமைதி|ప్రశాంతం|ಶಾಂತ|ശാന്തം
+bored=बोर|போர்|బోర్|ಬೋರ್|ബോർ
+hungry=भूख|பசி|ఆకలి|ಹಸಿವು|വിശപ്പ്
+thirsty=प्यास|தாகம்|దాహం|ಬಾಯಾರಿಕೆ|ദാഹം
+too loud=बहुत शोर|ரொம்ப சத்தம்|చాలా శబ్దం|ತುಂಬಾ ಸದ್ದು|വല്ലാത്ത ശബ്ദം
+too bright=बहुत रोशनी|ரொம்ப வெளிச்சம்|చాలా వెలుగు|ತುಂಬಾ ಬೆಳಕು|വല്ലാത്ത വെളിച്ചം
+I need a break=मुझे ब्रेक चाहिए|எனக்கு ஓய்வு வேண்டும்|నాకు విరామం కావాలి|ನನಗೆ ವಿರಾಮ ಬೇಕು|എനിക്ക് ഒരു ഇടവേള വേണം
+apple=सेब|ஆப்பிள்|ఆపిల్|ಸೇಬು|ആപ്പിൾ
+banana=केला|வாழைப்பழம்|అరటిపండు|ಬಾಳೆಹಣ್ಣು|പഴം
+mango=आम|மாம்பழம்|మామిడిపండు|ಮಾವಿನಹಣ್ಣು|മാങ്ങ
+grapes=अंगूर|திராட்சை|ద్రాక్ష|ದ್ರಾಕ್ಷಿ|മുന്തിരി
+rice=चावल|சாதம்|అన్నం|ಅನ್ನ|ചോറ്
+idli=इडली|இட்லி|ఇడ్లీ|ಇಡ್ಲಿ|ഇഡ്ഡലി
+dosa=डोसा|தோசை|దోశ|ದೋಸೆ|ദോശ
+chapati=रोटी|சப்பாத்தி|చపాతీ|ಚಪಾತಿ|ചപ്പാത്തി
+egg=अंडा|முட்டை|గుడ్డు|ಮೊಟ್ಟೆ|മുട്ട
+biscuit=बिस्कुट|பிஸ்கட்|బిస్కెట్|ಬಿಸ್ಕತ್|ബിസ്കറ്റ്
+chocolate=चॉकलेट|சாக்லேட்|చాక్లెట్|ಚಾಕೊಲೇಟ್|ചോക്ലേറ്റ്
+ice cream=आइसक्रीम|ஐஸ்கிரீம்|ఐస్‌క్రీమ్|ಐಸ್‌ಕ್ರೀಮ್|ഐസ്ക്രീം
+milk=दूध|பால்|పాలు|ಹಾಲು|പാൽ
+water=पानी|தண்ணீர்|నీళ్ళు|ನೀರು|വെള്ളം
+juice=जूस|ஜூஸ்|జ్యూస్|ಜ್ಯೂಸ್|ജ്യൂസ്
+curd=दही|தயிர்|పెరుగు|ಮೊಸರು|തൈര്
+snack=नाश्ता|தின்பண்டம்|చిరుతిండి|ತಿಂಡಿ|പലഹാരം
+me=मैं|நான்|నేను|ನಾನು|ഞാൻ
+Mom=माँ|அம்மா|అమ్మ|ಅಮ್ಮ|അമ്മ
+Dad=पापा|அப்பா|నాన్న|ಅಪ್ಪ|അച്ഛൻ
+Grandma=दादी|பாட்டி|అమ్మమ్మ|ಅಜ್ಜಿ|അമ്മൂമ്മ
+Grandpa=दादा|தாத்தா|తాతయ్య|ಅಜ್ಜ|അപ്പൂപ്പൻ
+brother=भैया|அண்ணா|అన్నయ్య|ಅಣ್ಣ|ചേട്ടൻ
+sister=दीदी|அக்கா|అక్క|ಅಕ್ಕ|ചേച്ചി
+baby=बेबी|பாப்பா|పాప|ಪಾಪು|വാവ
+teacher=टीचर|டீச்சர்|టీచర్|ಟೀಚರ್|ടീച്ചർ
+friend=दोस्त|நண்பன்|స్నేహితుడు|ಸ್ನೇಹಿತ|കൂട്ടുകാരൻ
+doctor=डॉक्टर|டாக்டர்|డాక్టర్|ಡಾಕ್ಟರ್|ഡോക്ടർ
+home=घर|வீடு|ఇల్లు|ಮನೆ|വീട്
+school=स्कूल|பள்ளி|బడి|ಶಾಲೆ|സ്കൂൾ
+park=पार्क|பூங்கா|పార్క్|ಪಾರ್ಕ್|പാർക്ക്
+toilet=टॉयलेट|பாத்ரூம்|బాత్రూమ్|ಬಾತ್‌ರೂಮ್|ബാത്ത്റൂം
+bed=बिस्तर|படுக்கை|మంచం|ಹಾಸಿಗೆ|കിടക്ക
+car=गाड़ी|கார்|కారు|ಕಾರು|കാർ
+bus=बस|பஸ்|బస్సు|ಬಸ್|ബസ്
+shop=दुकान|கடை|షాపు|ಅಂಗಡಿ|കട
+outside=बाहर|வெளியே|బయట|ಹೊರಗೆ|പുറത്ത്
+beach=बीच|கடற்கரை|బీచ్|ಬೀಚ್|ബീച്ച്
+temple=मंदिर|கோவில்|గుడి|ದೇವಸ್ಥಾನ|അമ്പലം
+hospital=अस्पताल|மருத்துவமனை|ఆసుపత్రి|ಆಸ್ಪತ್ರೆ|ആശുപത്രി
+ball=गेंद|பந்து|బంతి|ಚೆಂಡು|പന്ത്
+blocks=ब्लॉक्स|கட்டைகள்|బ్లాక్స్|ಬ್ಲಾಕ್ಸ್|ബ്ലോക്കുകൾ
+swing=झूला|ஊஞ்சல்|ఉయ్యాల|ಉಯ್ಯಾಲೆ|ഊഞ്ഞാൽ
+slide=फिसलपट्टी|சறுக்கு|జారుడుబల్ల|ಜಾರುಬಂಡೆ|സ്ലൈഡ്
+bubbles=बुलबुले|குமிழி|బుడగలు|ಗುಳ್ಳೆಗಳು|കുമിളകൾ
+music=गाना|பாட்டு|పాట|ಹಾಡು|പാട്ട്
+tablet=टैबलेट|டேப்லெட்|ట్యాబ్లెట్|ಟ್ಯಾಬ್ಲೆಟ್|ടാബ്‌ലെറ്റ്
+TV=टीवी|டிவி|టీవీ|ಟಿವಿ|ടിവി
+book=किताब|புத்தகம்|పుస్తకం|ಪುಸ್ತಕ|പുസ്തകം
+puzzle=पज़ल|புதிர்|పజిల్|ಪಜಲ್|പസിൽ
+drawing=ड्रॉइंग|வரைதல்|డ్రాయింగ్|ಚಿತ್ರ|ചിത്രം വര
+toy car=खिलौना गाड़ी|பொம்மை கார்|బొమ్మ కారు|ಆಟದ ಕಾರು|കളിപ്പാട്ട കാർ
+train=रेलगाड़ी|ரயில்|రైలు|ರೈಲು|തീവണ്ടി`;
+const T={};TR.split('\n').forEach(line=>{const i=line.indexOf('=');const p=line.slice(i+1).split('|');T[line.slice(0,i)]=Object.fromEntries(OTHER.map((c,j)=>[c,p[j]]))});
+const NAMEPAT={en:'My name is {n}',hi:'मेरा नाम {n} है',ta:'என் பெயர் {n}',te:'నా పేరు {n}',kn:'ನನ್ನ ಹೆಸರು {n}',ml:'എന്റെ പേര് {n}'};
+const SAMPLE={en:'I want more mango',hi:'मुझे और आम चाहिए',ta:'எனக்கு இன்னும் மாம்பழம் வேண்டும்',te:'నాకు ఇంకా మామిడిపండు కావాలి',kn:'ನನಗೆ ಇನ್ನೂ ಮಾವಿನಹಣ್ಣು ಬೇಕು',ml:'എനിക്ക് ഇനിയും മാങ്ങ വേണം'};
 const KINDS={pron:'People words (yellow)',verb:'Actions (green)',desc:'Describing (blue)',noun:'Things and places (orange)',soc:'Social (pink)',q:'Questions (purple)',neg:'No / stop (red)'};
-const w=(label,kind,sym,say)=>({label,kind,sym,say:say||label});
-const f=(label,sym,folder)=>({label,kind:'fold',sym,folder});
+
+const L=en=>({en,...(T[en]||{})});
+const w=(en,kind,sym,tier,o={})=>({kind,sym,tier:tier||1,label:L(en),say:o.say?{en:o.say}:{},...(o.id?{id:o.id}:{})});
+const f=(en,sym,folder,tier)=>({kind:'fold',sym,folder,tier,label:L(en),say:{}});
 const pad=a=>{a=a.slice(0,N);while(a.length<N)a.push(null);return a};
-const fb=a=>pad([{label:'Back',kind:'back',sym:'⬅️',back:true},...a]);
+const fb=a=>pad([{kind:'back',sym:'⬅️',back:true,tier:1,label:L('Back'),say:{}},...a]);
 function defaults(){return{
  home:pad([
-  w('I','pron','🙋'),w('you','pron','👉'),w('want','verb','🤲'),w('more','desc','➕'),w('help','verb','🆘'),w('stop','neg','✋'),w('yes','soc','👍'),w('no','neg','👎'),
-  w('go','verb','🚶'),w('like','verb','❤️'),w('not','neg','🚫'),w('eat','verb','🍽️'),w('drink','verb','🥤'),w('play','verb','🧸'),w('open','verb','📭'),w('all done','soc','✅'),
-  w('it','pron','📦'),w('that','pron','👆'),w('look','verb','👀'),w('come','verb','🫴'),w('get','verb','✊'),w('put','verb','📥'),w('turn','verb','🔄'),w('make','verb','🛠️'),
-  w('big','desc','🐘'),w('little','desc','🐭'),w('good','desc','🌟'),w('bad','desc','💢'),w('hot','desc','🔥'),w('cold','desc','🧊'),w('in','desc','📥'),w('out','desc','📤'),
-  w('what','q','❓'),w('where','q','🗺️'),f('Chat','💬','chat'),f('Feelings','🙂','feel'),f('Food','🍎','food'),f('People','👨‍👩‍👧','people'),f('Places','🏠','places'),f('Play','⚽','toys')]),
+  w('I','pron','🙋',1),w('you','pron','👉',2),w('want','verb','🤲',1),w('more','desc','➕',1),w('help','verb','🆘',1),w('stop','neg','✋',1),w('yes','soc','👍',1),w('no','neg','👎',1),
+  w('go','verb','🚶',1),w('like','verb','❤️',2),w('not','neg','🚫',2),w('eat','verb','🍽️',1),w('drink','verb','🥤',1),w('play','verb','🧸',1),w('open','verb','📭',2),w('all done','soc','✅',1),
+  w('it','pron','📦',3),w('that','pron','👆',2),w('look','verb','👀',2),w('come','verb','🫴',2),w('get','verb','✊',2),w('put','verb','📥',3),w('turn','verb','🔄',3),w('make','verb','🛠️',3),
+  w('big','desc','🐘',3),w('little','desc','🐭',3),w('good','desc','🌟',3),w('bad','desc','💢',3),w('hot','desc','🔥',3),w('cold','desc','🧊',3),w('in','desc','📥',3),w('out','desc','📤',3),
+  w('what','q','❓',2),w('where','q','🗺️',2),f('Chat','💬','chat',2),f('Feelings','🙂','feel',2),f('Food','🍎','food',1),f('People','👨‍👩‍👧','people',2),f('Places','🏠','places',3),f('Play','⚽','toys',3)]),
  chat:fb([w('hello','soc','👋'),w('bye','soc','🙋'),w('please','soc','🙏'),w('thank you','soc','🤗'),w('sorry','soc','😔'),w('my turn','soc','☝️'),w('your turn','soc','👉'),
-  w('wait','soc','⏳'),w('again','soc','🔁'),w('okay','soc','👌'),w("I don't know",'soc','🤷'),w('look at me','soc','👀')]),
+  w('wait','soc','⏳'),w('again','soc','🔁'),w('okay','soc','👌'),w("I don't know",'soc','🤷'),w('look at me','soc','👀'),w('my name','soc','📛',1,{id:'myname'})]),
  feel:fb([w('I feel','pron','🙋'),w('happy','desc','😊'),w('sad','desc','😢'),w('angry','desc','😠'),w('scared','desc','😨'),w('tired','desc','😴'),w('hurt','desc','🤕'),
   w('sick','desc','🤒'),w('excited','desc','🤩'),w('calm','desc','😌'),w('bored','desc','😐'),w('hungry','desc','😋'),w('thirsty','desc','💧'),
-  w('too loud','neg','🔊','it is too loud'),w('too bright','neg','💡','it is too bright'),w('I need a break','neg','🛑')]),
+  w('too loud','neg','🔊',1,{say:'it is too loud'}),w('too bright','neg','💡',1,{say:'it is too bright'}),w('I need a break','neg','🛑')]),
  food:fb([w('apple','noun','🍎'),w('banana','noun','🍌'),w('mango','noun','🥭'),w('grapes','noun','🍇'),w('rice','noun','🍚'),w('idli','noun','🍙'),w('dosa','noun','🥞'),
   w('chapati','noun','🫓'),w('egg','noun','🥚'),w('biscuit','noun','🍪'),w('chocolate','noun','🍫'),w('ice cream','noun','🍨'),w('milk','noun','🥛'),w('water','noun','💧'),
   w('juice','noun','🧃'),w('curd','noun','🥣'),w('snack','noun','🍿')]),
- people:fb([w('me','pron','🙋'),w('Amma','noun','👩'),w('Appa','noun','👨'),w('Paati','noun','👵'),w('Thatha','noun','👴'),w('brother','noun','👦'),w('sister','noun','👧'),
+ people:fb([w('me','pron','🙋'),w('Mom','noun','👩'),w('Dad','noun','👨'),w('Grandma','noun','👵'),w('Grandpa','noun','👴'),w('brother','noun','👦'),w('sister','noun','👧'),
   w('baby','noun','👶'),w('teacher','noun','🧑‍🏫'),w('friend','noun','🧒'),w('doctor','noun','🧑‍⚕️')]),
  places:fb([w('home','noun','🏠'),w('school','noun','🏫'),w('park','noun','🌳'),w('toilet','noun','🚽'),w('bed','noun','🛏️'),w('car','noun','🚗'),w('bus','noun','🚌'),
   w('shop','noun','🏪'),w('outside','noun','🌤️'),w('beach','noun','🏖️'),w('temple','noun','🛕'),w('hospital','noun','🏥')]),
  toys:fb([w('ball','noun','⚽'),w('blocks','noun','🧱'),w('swing','noun','🎠'),w('slide','noun','🛝'),w('bubbles','noun','🫧'),w('music','noun','🎵'),w('tablet','noun','📱'),
   w('TV','noun','📺'),w('book','noun','📖'),w('puzzle','noun','🧩'),w('drawing','noun','🖍️'),w('toy car','noun','🚙'),w('train','noun','🚂')])
 }}
-const S={rate:.9,voice:'',guard:350,autoHome:true};
-let B=defaults();
-try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.boards&&j.boards.home){B=j.boards;Object.assign(S,j.settings||{})}}catch(e){}
+const DEF={lang:'en',lang2:'',voices:{},rate:.9,guard:350,hold:0,autoHome:true,speakOnTap:true,labels:'below',caps:'as',ts:1,colors:'fitz',theme:'auto',level:3,name:'',onboarded:false};
+const S={...DEF,voices:{}};let B=null;
+function migrate(old){const out={};for(const k in old)out[k]=old[k].map(c=>c?{...c,label:{en:c.label,...(T[c.label]||{})},say:c.say&&c.say!==c.label?{en:c.say}:{},tier:1}:null);return out}
+try{const j=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(j&&j.boards&&j.boards.home){B=j.boards;Object.assign(S,j.settings||{})}
+ else{const o=JSON.parse(localStorage.getItem(OLD)||'null');
+  if(o&&o.boards&&o.boards.home){B=migrate(o.boards);const os=o.settings||{};if(os.rate)S.rate=os.rate;if(os.guard!=null)S.guard=os.guard;if(os.autoHome!=null)S.autoHome=os.autoHome;if(os.voice)S.voices={en:os.voice}}}}catch(e){}
+if(!B)B=defaults();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({boards:B,settings:S}))}catch(e){toast('Could not save on this device. Try a smaller photo.')}};
 
 const $=id=>document.getElementById(id);
-const grid=$('grid'),words=$('words'),hint=$('hint'),strip=$('strip'),lock=$('lock'),care=$('care'),ed=$('ed'),st=$('st');
+const grid=$('grid'),words=$('words'),hint=$('hint'),strip=$('strip'),lock=$('lock'),care=$('care'),ed=$('ed'),st=$('st'),ob=$('ob');
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-let cur='home',sent=[],editing=false,last=0,ei=-1,draft=null,resetArm=false,tt;
-function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2600)}
+const VT=document.documentElement.getAttribute('data-theme');
+let cur='home',sent=[],editing=false,last=0,ei=-1,draft=null,resetArm=false,tt,downAt=0,downI=-1,step=0;
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2800)}
+const langOf=c=>LANGS.find(x=>x.c===c)||LANGS[0];
+const langName=c=>{const l=langOf(c);return l.e?`${l.n} (${l.e})`:l.n};
+const lab=(c,lg)=>(c.label&&(c.label[lg]||c.label.en))||'';
+const fmt=s=>S.caps==='upper'?s.toLocaleUpperCase():s;
+function spk(c){if(c.id==='myname'&&S.name)return(NAMEPAT[S.lang]||NAMEPAT.en).replace('{n}',S.name);return(c.say&&c.say[S.lang])||lab(c,S.lang)}
+const vis=c=>c&&(c.back||(!c.hidden&&(c.tier||1)<=S.level));
 
-const symHTML=c=>c.img?`<img src="${esc(c.img)}" alt="">`:esc(c.sym||'');
+function btn(c,i,dim){
+ const l1=fmt(lab(c,S.lang)),l2=S.lang2&&S.lang2!==S.lang?fmt(lab(c,S.lang2)):'';
+ const sym=c.img?`<img src="${esc(c.img)}" alt="">`:esc(c.sym||'');
+ return `<button type="button" class="cell k-${esc(c.kind)}${dim?' hid':''}" data-i="${i}" aria-label="${esc(l1)}"><span class="sym">${sym}</span><span class="lbl">${esc(l1)}${l2&&l2!==l1?`<small>${esc(l2)}</small>`:''}</span></button>`}
 function cellHTML(c,i){
- if(!c||(c.hidden&&!editing))return editing?`<button class="cell add" data-i="${i}" aria-label="Add a word here"><span class="lbl">+</span></button>`:'<div class="cell gap" aria-hidden="true"></div>';
- return `<button class="cell k-${esc(c.kind)}${c.hidden?' hid':''}" data-i="${i}"><span class="sym">${symHTML(c)}</span><span class="lbl">${esc(c.label)}</span></button>`}
-function render(){grid.innerHTML=B[cur].map(cellHTML).join('');grid.dataset.b=cur}
+ if(vis(c))return btn(c,i,false);
+ if(!editing)return '<div class="cell gap" aria-hidden="true"></div>';
+ return c?btn(c,i,true):`<button type="button" class="cell add" data-i="${i}" aria-label="Add a word here"><span class="lbl">+</span></button>`}
+function render(){grid.innerHTML=B[cur].map(cellHTML).join('')}
 function renderSent(){
- words.innerHTML=sent.map(c=>`<span class="chip k-${esc(c.kind)}">${c.img?`<img src="${esc(c.img)}" alt="">`:`<b>${esc(c.sym||'')}</b>`}<span>${esc(c.label)}</span></span>`).join('');
+ words.innerHTML=sent.map(c=>`<span class="chip k-${esc(c.kind)}">${c.img?`<img src="${esc(c.img)}" alt="">`:`<b>${esc(c.sym||'')}</b>`}<span>${esc(fmt(lab(c,S.lang)))}</span></span>`).join('');
  hint.hidden=sent.length>0;strip.scrollLeft=strip.scrollWidth}
+function applyLook(){const b=document.body,r=document.documentElement;
+ [...b.classList].filter(x=>/^(lbl|col)-/.test(x)).forEach(x=>b.classList.remove(x));b.classList.add('lbl-'+S.labels,'col-'+S.colors);
+ r.style.setProperty('--ts',S.ts);r.lang=S.lang;
+ if(S.theme==='auto'){if(VT)r.setAttribute('data-theme',VT);else r.removeAttribute('data-theme')}else r.setAttribute('data-theme',S.theme)}
 
+// ---- speech: Android bridge when inside the app, otherwise the browser's voices
 const NATIVE=window.AndroidTTS||null;
-function pickVoice(){if(!('speechSynthesis' in window))return null;const vs=speechSynthesis.getVoices();
- return vs.find(v=>v.name===S.voice)||vs.find(v=>v.lang==='en-IN')||vs.find(v=>/^en/.test(v.lang))||null}
-function speak(text){try{if(NATIVE){NATIVE.speak(String(text),+S.rate,S.voice||'');return}
- if(!('speechSynthesis' in window)){toast('Speech is not available in this browser');return}
- speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='en-IN';u.rate=S.rate;speechSynthesis.speak(u)}catch(e){}}
+function allVoices(){if(NATIVE){try{return JSON.parse(NATIVE.voices()||'[]')}catch(e){return[]}}
+ return 'speechSynthesis' in window?speechSynthesis.getVoices().map(v=>({name:v.name,lang:v.lang})):[]}
+const voicesFor=lg=>allVoices().filter(v=>{const t=v.lang.replace('_','-').toLowerCase();return t===lg||t.startsWith(lg+'-')}).sort((a,b)=>(b.lang.replace('_','-')===langOf(lg).tag)-(a.lang.replace('_','-')===langOf(lg).tag));
+function speak(text,lg){lg=lg||S.lang;text=String(text||'');if(!text)return;const tag=langOf(lg).tag,vn=S.voices[lg]||'';
+ try{if(NATIVE){if(NATIVE.speak2)NATIVE.speak2(text,+S.rate,vn,tag);else NATIVE.speak(text,+S.rate,vn);return}
+  if(!('speechSynthesis' in window)){toast('Speech is not available in this browser');return}
+  speechSynthesis.cancel();const vs=speechSynthesis.getVoices();const l2=lg.toLowerCase();
+  const v=vs.find(x=>x.name===vn)||vs.find(x=>x.lang.replace('_','-')===tag)||vs.find(x=>x.lang.toLowerCase().startsWith(l2+'-'))||null;
+  const u=new SpeechSynthesisUtterance(text);u.lang=v?v.lang:tag;if(v)u.voice=v;u.rate=S.rate;speechSynthesis.speak(u)}catch(e){}}
+if('speechSynthesis' in window)speechSynthesis.addEventListener('voiceschanged',()=>{if(st.open)fillVoice();if(!ob.hidden&&step===2)showStep()});
 
+// ---- the board
+grid.addEventListener('pointerdown',e=>{const b=e.target.closest('button.cell');downAt=performance.now();downI=b?+b.dataset.i:-1;if(b&&S.hold&&!editing)b.classList.add('pressing')});
+const unpress=()=>grid.querySelectorAll('.pressing').forEach(x=>x.classList.remove('pressing'));
+['pointerup','pointercancel','pointerleave'].forEach(t=>grid.addEventListener(t,unpress));
 grid.addEventListener('click',e=>{
  const b=e.target.closest('button.cell');if(!b)return;const i=+b.dataset.i,c=B[cur][i];
  if(c&&c.back){cur='home';render();return}
  if(editing){openEdit(i);return}
- if(!c)return;const now=performance.now();if(now-last<S.guard)return;last=now;
+ if(!c)return;const now=performance.now();
+ if(S.hold&&(now-downAt<S.hold||downI!==i))return;
+ if(now-last<S.guard)return;last=now;
  if(c.kind==='fold'){cur=c.folder;render();return}
  if(sent.length<30){sent.push(c);renderSent()}
- speak(c.say||c.label);
+ if(S.speakOnTap)speak(spk(c));
  if(cur!=='home'&&S.autoHome){cur='home';render()}
 });
-strip.addEventListener('click',()=>{if(!sent.length)return;speak(sent.map(c=>c.say||c.label).join(' '));strip.classList.add('say');setTimeout(()=>strip.classList.remove('say'),900)});
+strip.addEventListener('click',()=>{if(!sent.length)return;speak(sent.map(spk).join(' '));strip.classList.add('say');setTimeout(()=>strip.classList.remove('say'),900)});
 $('del').addEventListener('click',()=>{sent.pop();renderSent()});
 $('clr').addEventListener('click',()=>{sent=[];renderSent()});
 
@@ -182,18 +400,22 @@ lock.addEventListener('contextmenu',e=>e.preventDefault());
 function setCare(on){editing=on;care.hidden=!on;render()}
 $('done').addEventListener('click',()=>setCare(false));
 
+// ---- edit a button
 const fk=$('fk');fk.innerHTML=Object.entries(KINDS).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('');
-function preview(){$('prev').innerHTML=draft?cellHTML({...draft,label:$('fl').value||draft.label,sym:$('fy').value,kind:draft.kind==='fold'?'fold':fk.value,hidden:false},0).replace('<button','<div').replace(/<\/button>$/,'</div>'):''}
+function preview(){if(!draft)return;const t={...draft,label:{...draft.label,[S.lang]:$('fl').value||'…'},sym:$('fy').value,kind:draft.kind==='fold'?'fold':fk.value};
+ if(S.lang2)t.label[S.lang2]=$('fl2').value;$('prev').innerHTML=btn(t,-1,false).replace('<button type="button"','<div').replace(/<\/button>$/,'</div>')}
 function openEdit(i){
- ei=i;const c=B[cur][i];const isNew=!c;draft=c?{...c}:{label:'',kind:cur==='home'?'verb':'noun',sym:'',say:''};
- const fold=draft.kind==='fold';
+ ei=i;const c=B[cur][i];const isNew=!c;draft=c?JSON.parse(JSON.stringify(c)):{kind:cur==='home'?'verb':'noun',sym:'',tier:1,label:{},say:{}};
+ const fold=draft.kind==='fold',two=S.lang2&&S.lang2!==S.lang;
  $('edt').textContent=isNew?'Add a word':fold?'Edit folder':'Edit word';
- $('fl').value=draft.label;$('fs').value=draft.say&&draft.say!==draft.label?draft.say:'';$('fy').value=draft.sym||'';$('fp').value='';
- fk.value=fold?'noun':draft.kind;$('fh').checked=!!draft.hidden;
- $('fsw').hidden=fold;$('fkw').hidden=fold;$('openf').hidden=!fold;$('delb').hidden=fold||isNew;$('rmimg').hidden=!draft.img;
- preview();ed.showModal();
-}
-['fl','fy'].forEach(id=>$(id).addEventListener('input',preview));fk.addEventListener('change',preview);
+ $('fll').textContent=`Label in ${langName(S.lang)}`;$('fl').value=draft.label[S.lang]||(isNew?'':lab(draft,S.lang));
+ $('fl2w').hidden=!two;if(two){$('fl2l').textContent=`Label in ${langName(S.lang2)}`;$('fl2').value=draft.label[S.lang2]||''}
+ $('fsl').textContent=`Spoken as (${langOf(S.lang).e||'English'})`;$('fs').value=(draft.say&&draft.say[S.lang])||'';
+ $('fy').value=draft.sym||'';$('fp').value='';fk.value=fold?'noun':draft.kind;$('fh').checked=!!draft.hidden;
+ $('ftw').hidden=(draft.tier||1)<=S.level;$('ft').checked=false;
+ $('fsw').hidden=fold||draft.id==='myname';$('fkw').hidden=fold;$('openf').hidden=!fold;$('delb').hidden=fold||isNew;$('rmimg').hidden=!draft.img;
+ preview();ed.showModal()}
+['fl','fl2','fy'].forEach(id=>$(id).addEventListener('input',preview));fk.addEventListener('change',preview);
 $('fp').addEventListener('change',()=>{const file=$('fp').files[0];if(!file)return;const r=new FileReader();
  r.onload=()=>{const im=new Image();im.onload=()=>{const m=256,s=Math.min(1,m/Math.max(im.width,im.height));const cv=document.createElement('canvas');
   cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
@@ -203,37 +425,95 @@ $('cancel').addEventListener('click',()=>ed.close());
 $('openf').addEventListener('click',()=>{ed.close();cur=draft.folder;render()});
 $('delb').addEventListener('click',()=>{B[cur][ei]=null;save();render();ed.close();toast('Word removed. The slot is empty now.')});
 $('edf').addEventListener('submit',e=>{e.preventDefault();
- const label=$('fl').value.trim();if(!label){$('fl').focus();toast('Give the button a label');return}
- draft.label=label;draft.sym=$('fy').value.trim();draft.hidden=$('fh').checked;
- if(draft.kind!=='fold'){draft.kind=fk.value;draft.say=$('fs').value.trim()||label}
+ const v=$('fl').value.trim();if(!v){$('fl').focus();toast('Give the button a label');return}
+ draft.label={...draft.label,[S.lang]:v};if(!draft.label.en)draft.label.en=v;
+ if(S.lang2&&S.lang2!==S.lang){const v2=$('fl2').value.trim();if(v2)draft.label[S.lang2]=v2;else delete draft.label[S.lang2]}
+ draft.sym=$('fy').value.trim();draft.hidden=$('fh').checked;if($('ft').checked)draft.tier=1;
+ if(draft.kind!=='fold'){draft.kind=fk.value;draft.say=draft.say||{};const s=$('fs').value.trim();if(s)draft.say[S.lang]=s;else delete draft.say[S.lang]}
  B[cur][ei]=draft;save();render();ed.close()});
 
-const sv=$('sv');
-function fillVoices(){
- if(NATIVE){let vs=[];try{vs=JSON.parse(NATIVE.voices()||'[]')}catch(e){}
-  vs.sort((a,b)=>(b.lang==='en-IN')-(a.lang==='en-IN')||a.lang.localeCompare(b.lang));
-  sv.innerHTML='<option value="">Automatic (Indian English if installed)</option>'+vs.map(v=>`<option value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`).join('');sv.value=S.voice;return}
- if(!('speechSynthesis' in window)){sv.innerHTML='<option>Not available in this browser</option>';return}
- const vs=speechSynthesis.getVoices().slice().sort((a,b)=>(b.lang==='en-IN')-(a.lang==='en-IN')||a.lang.localeCompare(b.lang));
- sv.innerHTML='<option value="">Automatic (Indian English if available)</option>'+vs.map(v=>`<option value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`).join('');sv.value=S.voice}
-if('speechSynthesis' in window){fillVoices();speechSynthesis.addEventListener('voiceschanged',fillVoices)}
-const showVals=()=>{$('sro').textContent=(+S.rate).toFixed(2)+'x';$('sgo').textContent=S.guard?S.guard+' ms':'off'};
-$('set').addEventListener('click',()=>{fillVoices();$('sr').value=S.rate;$('sg').value=S.guard;$('sa').checked=S.autoHome;showVals();resetArm=false;$('reset').textContent='Reset all buttons';st.showModal()});
-sv.addEventListener('change',()=>{S.voice=sv.value;save()});
-$('sr').addEventListener('input',e=>{S.rate=+e.target.value;showVals();save()});
-$('sg').addEventListener('input',e=>{S.guard=+e.target.value;showVals();save()});
-$('sa').addEventListener('change',e=>{S.autoHome=e.target.checked;save()});
-$('test').addEventListener('click',()=>speak('I want more mango'));
-$('full').addEventListener('click',()=>{const r=document.documentElement.requestFullscreen;if(!r){toast('Full screen is not available here');return}
- document.documentElement.requestFullscreen().catch(()=>toast('Full screen is not available here'))});
-$('reset').addEventListener('click',e=>{if(!resetArm){resetArm=true;e.target.textContent='Tap again to reset everything';return}
- B=defaults();cur='home';save();render();resetArm=false;e.target.textContent='Reset all buttons';toast('All buttons reset to the starter set')});
+// ---- settings
+const langOpts=(none)=>(none?'<option value="">None</option>':'')+LANGS.map(l=>`<option value="${l.c}">${esc(langName(l.c))}</option>`).join('');
+$('s_lang').innerHTML=langOpts(false);$('s_lang2').innerHTML=langOpts(true);
+function fillVoice(){const vs=voicesFor(S.lang),sv=$('s_voice');
+ sv.innerHTML='<option value="">Automatic (best match)</option>'+vs.map(v=>`<option value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`).join('');
+ sv.value=S.voices[S.lang]||'';$('s_vnote').textContent=vs.length?'':`No ${langName(S.lang)} voice found on this device. On Android, install it under Settings, System, Languages, Text-to-speech.`}
+const BIND=[['s_lang','lang'],['s_lang2','lang2'],['s_rate','rate',1],['s_level','level',1],['s_tap','speakOnTap'],['s_home','autoHome'],['s_hold','hold',1],['s_guard','guard',1],
+ ['s_labels','labels'],['s_caps','caps'],['s_ts','ts',1],['s_colors','colors'],['s_theme','theme'],['s_name','name']];
+function showVals(){$('s_rate_o').textContent=(+S.rate).toFixed(2)+'x';$('s_guard_o').textContent=S.guard?S.guard+' ms':'off';$('s_ts_o').textContent=Math.round(S.ts*100)+'%'}
+function fillSettings(){for(const[id,k]of BIND){const el=$(id);if(el.type==='checkbox')el.checked=!!S[k];else el.value=S[k]}fillVoice();showVals()}
+for(const[id,k,num]of BIND){const el=$(id);el.addEventListener(el.type==='checkbox'?'change':'input',()=>{
+ S[k]=el.type==='checkbox'?el.checked:num?+el.value:el.value;
+ if(k==='lang'){if(S.lang2===S.lang){S.lang2='';$('s_lang2').value=''}fillVoice()}
+ if(k==='name')S.name=S.name.trim();
+ save();applyLook();render();renderSent();showVals()});
+ if(el.tagName==='SELECT')el.addEventListener('change',()=>el.dispatchEvent(new Event('input')))}
+$('s_voice').addEventListener('change',e=>{S.voices[S.lang]=e.target.value;save()});
+$('s_test').addEventListener('click',()=>speak(SAMPLE[S.lang]));
+$('set').addEventListener('click',()=>{fillSettings();resetArm=false;$('reset').textContent='Reset all buttons';$('s_rw').hidden=true;st.showModal()});
 $('stf').addEventListener('submit',e=>{e.preventDefault();st.close()});
+$('full').hidden=!!NATIVE;
+$('full').addEventListener('click',()=>{const r=document.documentElement;if(!r.requestFullscreen){toast('Full screen is not available here');return}r.requestFullscreen().catch(()=>toast('Full screen is not available here'))});
+$('reset').addEventListener('click',e=>{if(!resetArm){resetArm=true;e.target.textContent='Tap again to reset every button';return}
+ B=defaults();cur='home';save();render();resetArm=false;e.target.textContent='Reset all buttons';toast('All buttons reset to the starter set')});
+$('s_copy').addEventListener('click',()=>{const txt=JSON.stringify({app:'talkboard',v:2,boards:B,settings:S});
+ const fallback=()=>{$('s_rw').hidden=false;$('s_bk').value=txt;$('s_bk').select();toast('Copy the text in the box and keep it somewhere safe')};
+ try{navigator.clipboard.writeText(txt).then(()=>toast('Backup copied. Paste it into a note or message to keep it.'),fallback)}catch(e){fallback()}});
+$('s_rb').addEventListener('click',()=>{$('s_rw').hidden=false;$('s_bk').value='';$('s_bk').focus()});
+$('s_rgo').addEventListener('click',()=>{try{const j=JSON.parse($('s_bk').value);if(!j.boards||!Array.isArray(j.boards.home))throw 0;
+ B=j.boards;Object.assign(S,j.settings||{});cur='home';save();applyLook();fillSettings();render();renderSent();toast('Backup restored')}catch(e){toast('That doesn’t look like a Talk Board backup')}});
+$('s_setup').addEventListener('click',()=>{st.close();setCare(false);openOb()});
 
-if(NATIVE)$('full').hidden=true;
-// Android back button: close a dialog, or leave a folder; never exits from Home
-window.tbBack=()=>{if(ed.open){ed.close();return}if(st.open){st.close();return}if(cur!=='home'){cur='home';render()}};
-render();renderSent();
+// ---- first-run setup
+const tile=(k,v,big,small,on,extra='')=>`<button type="button" class="tile" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}">${extra}<b>${esc(big)}</b>${small?`<span>${esc(small)}</span>`:''}</button>`;
+const mini=lv=>`<span class="mini" aria-hidden="true">${B.home.map(c=>`<i class="${c&&!c.hidden&&(c.tier||1)<=lv?'on k-'+esc(c.kind):''}"></i>`).join('')}</span>`;
+const sampleCells=()=>['want','more','eat','Food'].map(en=>B.home.find(c=>c&&c.label&&c.label.en===en)).filter(Boolean);
+const STEPS=[
+ ()=>`<h1>Welcome to Talk Board</h1><p class="lead">A communication board for children who speak few or no words. Each button says a word out loud, and words tapped together make a sentence.</p><p class="muted">Setup takes about a minute. You can change all of it later in caregiver mode.</p>`,
+ ()=>`<h1>Which language does your child hear most?</h1><div class="tiles">${LANGS.map(l=>tile('lang',l.c,l.n,l.e,S.lang===l.c)).join('')}</div>
+  <h2>Show a second language under each word?</h2><p class="muted">Helpful when home and school use different languages. The voice speaks the main language.</p>
+  <div class="tiles">${tile('lang2','','None','',!S.lang2)}${LANGS.filter(l=>l.c!==S.lang).map(l=>tile('lang2',l.c,l.n,l.e,S.lang2===l.c)).join('')}</div>`,
+ ()=>{const vs=voicesFor(S.lang),ln=langName(S.lang);
+  return `<h1>Choose a voice</h1><p class="lead">This is the voice your child will speak with, in ${esc(ln)}.</p>
+  ${vs.length?`<div class="tiles big">${tile('voice','','Automatic','Best match on this device',!S.voices[S.lang])}${vs.map(v=>tile('voice',v.name,v.name,v.lang,S.voices[S.lang]===v.name)).join('')}</div>`
+  :`<p class="note">No ${esc(ln)} voice was found on this device yet, so words may be read in another voice or not at all. On Android, open Settings, then System, Languages, Text-to-speech, and install ${esc(ln)}. The labels work in the meantime.</p>`}
+  <label>Speaking speed: <output id="ob_rate_o">${(+S.rate).toFixed(2)}x</output><input type="range" id="ob_rate" min="0.5" max="1.4" step="0.05" value="${S.rate}"></label>
+  <div class="row"><button type="button" class="btn" id="ob_test">Play a sample</button></div>`},
+ ()=>`<h1>What's your child's name?</h1><p class="lead">Optional. The "my name" button in the Chat folder uses it to say "My name is …" in the chosen language.</p>
+  <label>Name<input id="ob_name" value="${esc(S.name)}" maxlength="30" autocomplete="off"></label>`,
+ ()=>`<h1>How many words to start with?</h1><p class="lead">Start small if your child is new to this. More words appear in the empty spots when they're ready, and buttons never move, so what they've learned stays where it is.</p>
+  <div class="tiles big">${tile('level',1,'Starter','13 core words: want, more, help, stop, eat…',S.level==1,mini(1))}${tile('level',2,'Growing','26 words, plus Chat, Feelings and People',S.level==2,mini(2))}${tile('level',3,'Full','All 40 spots and every folder',S.level==3,mini(3))}</div>`,
+ ()=>`<h1>How should the buttons look?</h1>
+  <div class="pv">${sampleCells().map((c,i)=>btn(c,i,false)).join('')}</div>
+  <h2>Word labels</h2><div class="tiles">${tile('labels','below','Below the picture','',S.labels==='below')}${tile('labels','above','Above the picture','',S.labels==='above')}${tile('labels','none','Pictures only','For children who don’t read yet',S.labels==='none')}</div>
+  <h2>Colours</h2><div class="tiles">${tile('colors','fitz','Colour-coded','Each word type has its own colour',S.colors==='fitz')}${tile('colors','plain','Plain','One calm colour',S.colors==='plain')}${tile('colors','contrast','High contrast','Easier for low vision',S.colors==='contrast')}</div>
+  <label>Text size: <output id="ob_ts_o">${Math.round(S.ts*100)}%</output><input type="range" id="ob_ts" min="0.8" max="1.5" step="0.05" value="${S.ts}"></label>`,
+ ()=>`<h1>All set${S.name?', '+esc(S.name):''}!</h1><p class="lead">Tap words to build a sentence, then tap the sentence bar to say it all.</p>
+  <p class="note"><b>For caregivers:</b> press and hold the lock in the top corner for 2 seconds. From there you can edit any word, add real photos, and change every setting from this setup.</p>`];
+function showStep(){$('obs').innerHTML=STEPS[step]();$('obd').innerHTML=STEPS.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('');
+ $('obb').hidden=step===0;$('obskip').hidden=step===STEPS.length-1;$('obn').textContent=step===0?'Start setup':step===STEPS.length-1?'Start talking':'Next';
+ const r=$('ob_rate');if(r)r.addEventListener('input',()=>{S.rate=+r.value;$('ob_rate_o').textContent=S.rate.toFixed(2)+'x';save()});
+ const t=$('ob_test');if(t)t.addEventListener('click',()=>speak(SAMPLE[S.lang]));
+ const n=$('ob_name');if(n)n.addEventListener('input',()=>{S.name=n.value.trim();save()});
+ const z=$('ob_ts');if(z)z.addEventListener('input',()=>{S.ts=+z.value;$('ob_ts_o').textContent=Math.round(S.ts*100)+'%';applyLook();save()});
+ ob.scrollTop=0}
+$('obs').addEventListener('click',e=>{const tl=e.target.closest('.tile');
+ if(!tl){const c=e.target.closest('.pv .cell');if(c){const cc=sampleCells()[+c.dataset.i];if(cc&&cc.kind!=='fold')speak(spk(cc))}return}
+ const k=tl.dataset.k,v=tl.dataset.v;
+ if(k==='voice'){S.voices[S.lang]=v;speak(SAMPLE[S.lang])}
+ else if(k==='level')S.level=+v;
+ else{S[k]=v;if(k==='lang'&&S.lang2===S.lang)S.lang2=''}
+ save();applyLook();showStep()});
+function openOb(){step=0;ob.hidden=false;showStep()}
+function finishOb(){S.onboarded=true;save();ob.hidden=true;cur='home';applyLook();render();renderSent()}
+$('obn').addEventListener('click',()=>{if(step<STEPS.length-1){step++;showStep()}else finishOb()});
+$('obb').addEventListener('click',()=>{if(step>0){step--;showStep()}});
+$('obskip').addEventListener('click',finishOb);
+
+// Android back button: close a dialog or setup step, or leave a folder; never exits from Home
+window.tbBack=()=>{if(ed.open){ed.close();return}if(st.open){st.close();return}if(!ob.hidden){if(step>0){step--;showStep()}return}if(cur!=='home'){cur='home';render()}};
+applyLook();render();renderSent();
+if(!S.onboarded)openOb();
 }
 </script>
 </body></html>
