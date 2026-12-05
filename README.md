@@ -10,6 +10,21 @@ An offline AAC board for children who are minimally speaking or non-speaking. It
 
 To install it, copy the APK to the tablet and open it, allowing "Install unknown apps" for your file manager. If the tablet is connected by USB, `adb install app-debug.apk` also works.
 
+## Signed releases
+
+Builds are signed with your upload key once these four repository secrets exist (Settings > Secrets and variables > Actions):
+
+| Secret | Value |
+|---|---|
+| `KEYSTORE_BASE64` | `base64 -w0 talkboard-upload.jks` (on a Mac: `base64 -i talkboard-upload.jks`) |
+| `KEYSTORE_PASSWORD` | the keystore password |
+| `KEY_ALIAS` | `talkboard` |
+| `KEY_PASSWORD` | the key password (often the same) |
+
+To create the keystore once on your own computer, run `keytool -genkeypair -v -keystore talkboard-upload.jks -alias talkboard -keyalg RSA -keysize 2048 -validity 10000`. Back up the file and its password, and never commit them.
+
+With the secrets set, each release has a signed `TalkBoard.apk` for sideloading and a `TalkBoard.aab` for the Play Store (use Play App Signing). Without them, CI builds a debug APK as before. To sign locally, set `KEYSTORE_FILE` and the three other variables, then run `./gradlew assembleRelease bundleRelease`.
+
 ## Languages and setup
 
 - **Languages:** the board comes in English, Hindi, Tamil, Telugu, Kannada and Malayalam. You can also show a second language under each word. All the translations are in one `TR` table near the top of `index.html`. They are a starting point: have a native speaker check them, and caregivers can edit any word in the app.

@@ -2,6 +2,11 @@ plugins {
     id 'com.android.application'
 }
 
+// Release signing comes from environment variables (set by CI from repository secrets, or by you locally).
+// The keystore itself is never committed.
+def keystoreFile = System.getenv('KEYSTORE_FILE')
+def canSign = keystoreFile && file(keystoreFile).exists()
+
 android {
     namespace 'app.talkboard.aac'
     compileSdk 35
@@ -10,13 +15,27 @@ android {
         applicationId 'app.talkboard.aac'
         minSdk 26
         targetSdk 35
-        versionCode 2
-        versionName '0.2'
+        versionCode 3
+        versionName '0.3'
+    }
+
+    signingConfigs {
+        release {
+            if (canSign) {
+                storeFile file(keystoreFile)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
+        }
     }
 
     buildTypes {
         release {
             minifyEnabled false
+            if (canSign) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 

@@ -20,24 +20,70 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      # The upload key lives only in repository secrets (KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD).
+      # Without them (for example on a fork) the build falls back to a debug APK.
+      - name: Restore signing key
+        id: key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::No signing secrets set, so this run builds a debug APK only."
+          fi
+
+      - name: Build signed release APK and app bundle
+        if: steps.key.outputs.signed == 'true'
+        env:
+          KEYSTORE_FILE: ${{ runner.temp }}/upload.jks
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease bundleRelease --no-daemon
+          APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
+          "$APKSIGNER" verify --print-certs app/build/outputs/apk/release/app-release.apk | grep -i "certificate SHA-256" || true
+          cp app/build/outputs/apk/release/app-release.apk TalkBoard.apk
+          cp app/build/outputs/bundle/release/app-release.aab TalkBoard.aab
+
       - name: Build debug APK
+        if: steps.key.outputs.signed != 'true'
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk TalkBoard.apk
+
+      - name: Remove signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: TalkBoard-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          name: TalkBoard
+          path: |
+            TalkBoard.apk
+            TalkBoard.aab
+          if-no-files-found: ignore
 
       # Publish each build on main as a release, so the APK can be installed straight from a phone.
       - name: Publish release
         if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
+          SIGNED: ${{ steps.key.outputs.signed }}
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk TalkBoard.apk
-          gh release create "build-${{ github.run_number }}" TalkBoard.apk \
+          if [ "$SIGNED" = "true" ]; then
+            FILES="TalkBoard.apk TalkBoard.aab"
+            NOTES="Signed release from ${GITHUB_SHA::7}. TalkBoard.apk installs on a tablet; TalkBoard.aab is for the Play Store."
+          else
+            FILES="TalkBoard.apk"
+            NOTES="Debug build from ${GITHUB_SHA::7}. Download TalkBoard.apk on the tablet and open it to install."
+          fi
+          gh release create "build-${{ github.run_number }}" $FILES \
             --title "Talk Board build ${{ github.run_number }}" \
-            --notes "Debug build from ${GITHUB_SHA::7}. Download TalkBoard.apk on the tablet and open it to install." \
+            --notes "$NOTES" \
             --latest
