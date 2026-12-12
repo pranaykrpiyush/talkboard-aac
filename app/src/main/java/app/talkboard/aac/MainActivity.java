@@ -6,6 +6,8 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
@@ -77,6 +79,17 @@ public class MainActivity extends Activity {
         setContentView(web);
         web.loadUrl("file:///android_asset/index.html");
         hideSystemBars();
+
+        // Android 13+ may stop calling onBackPressed(); register the same handler the modern way too.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    OnBackInvokedDispatcher.PRIORITY_DEFAULT,
+                    (OnBackInvokedCallback) this::handleBack);
+        }
+    }
+
+    private void handleBack() {
+        web.evaluateJavascript("window.tbBack && window.tbBack()", null);
     }
 
     @Override
@@ -92,7 +105,7 @@ public class MainActivity extends Activity {
     @SuppressWarnings("deprecation")
     @Override
     public void onBackPressed() {
-        web.evaluateJavascript("window.tbBack && window.tbBack()", null);
+        handleBack();
     }
 
     @Override

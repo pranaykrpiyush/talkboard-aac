@@ -1,0 +1,26 @@
+# DRAFT for F-Droid (fdroiddata/metadata/app.talkboard.aac.yml). Submit it with a merge request, see PUBLISHING.md.
+Categories:
+  - Science & Education
+License: MIT
+AuthorName: Pranay Kumar Piyush
+WebSite: https://github.com/pranaykrpiyush/talkboard-aac
+SourceCode: https://github.com/pranaykrpiyush/talkboard-aac
+IssueTracker: https://github.com/pranaykrpiyush/talkboard-aac/issues
+
+AutoName: Talk Board AAC
+
+RepoType: git
+Repo: https://github.com/pranaykrpiyush/talkboard-aac.git
+
+Builds:
+  - versionName: '0.4'
+    versionCode: 4
+    commit: v0.4
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: '0.4'
+CurrentVersionCode: 4

@@ -1,0 +1,3 @@
+Hindi, Tamil, Telugu, Kannada and Malayalam, optional second language under each word.
+First-run setup and many customization settings.
+Signed releases. No more web font download: the app is fully offline.

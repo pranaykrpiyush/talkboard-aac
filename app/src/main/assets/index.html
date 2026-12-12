@@ -2,13 +2,17 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Talk Board AAC</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#1b5fd1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <style>
 /* VOICE: calm and quiet; a child's tool, with no decoration
    IDEA: a laminated communication book whose colour-coded cards never move
    PICTURE: the word grid itself, edge to edge, under a sentence strip
-   COLOUR+TYPE: white board, modified Fitzgerald key tints, Atkinson Hyperlegible with system Indic fallbacks
+   COLOUR+TYPE: white board, modified Fitzgerald key tints, system fonts (Indic scripts included), no downloads
    LAYOUT: strip on top, fixed 8x5 grid fills the screen; setup and caregiver tools layer over it */
 :root{color-scheme:light dark;--ts:1;
 --bg:light-dark(#ffffff,#121418);--panel:light-dark(#ffffff,#1b1e24);--ink:light-dark(#16181d,#eef0f3);--mut:light-dark(#5b6170,#a3a9b6);
@@ -17,8 +21,9 @@
 --soc:light-dark(#fbd2e5,#4a2438);--q:light-dark(#e2d4f8,#35284f);--neg:light-dark(#f8c3be,#521f1c);--fold:light-dark(#e9e4d6,#36332b);--back:light-dark(#e1e4ea,#2a2e36)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 'Atkinson Hyperlegible','Noto Sans',system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden;
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,'Segoe UI','Noto Sans',Roboto,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden;
  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 .k-pron{--c:var(--pron)}.k-verb{--c:var(--verb)}.k-desc{--c:var(--desc)}.k-noun{--c:var(--noun)}.k-soc{--c:var(--soc)}.k-q{--c:var(--q)}.k-neg{--c:var(--neg)}.k-fold{--c:var(--fold)}.k-back{--c:var(--back)}
 body.col-plain .cell,body.col-plain .chip,body.col-plain .mini i.on{--c:light-dark(#f1f3f6,#232730)}
@@ -64,11 +69,11 @@ h1{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.1;text-wrap:balance}
 h2{margin:0;font-size:22px}
 h3{margin:14px 0 0;font-size:15px;color:var(--mut);border-top:1px solid var(--line);padding-top:14px}
 label{display:grid;gap:4px;font-weight:700;font-size:14px}
-input,select,textarea{font:16px 'Atkinson Hyperlegible','Noto Sans',system-ui,sans-serif;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+input,select,textarea{font:16px system-ui,-apple-system,'Segoe UI','Noto Sans',Roboto,sans-serif;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
 input[type=range]{padding:0;border:0;background:none}
 .chk{display:flex;align-items:center;gap:10px;font-weight:400;font-size:15px}.chk input{min-height:0;width:22px;height:22px;flex:none}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:700 15px 'Atkinson Hyperlegible',system-ui,sans-serif;cursor:pointer}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:700 15px system-ui,-apple-system,'Segoe UI','Noto Sans',Roboto,sans-serif;cursor:pointer}
 .pri{background:var(--acc);color:light-dark(#fff,#0b1220);border-color:transparent}
 body.col-contrast .pri{color:#000}
 .warn{color:light-dark(#b42318,#ff9a8f)}
@@ -325,7 +330,7 @@ function migrate(old){const out={};for(const k in old)out[k]=old[k].map(c=>c?{..
 try{const j=JSON.parse(localStorage.getItem(KEY)||'null');
  if(j&&j.boards&&j.boards.home){B=j.boards;Object.assign(S,j.settings||{})}
  else{const o=JSON.parse(localStorage.getItem(OLD)||'null');
-  if(o&&o.boards&&o.boards.home){B=migrate(o.boards);const os=o.settings||{};if(os.rate)S.rate=os.rate;if(os.guard!=null)S.guard=os.guard;if(os.autoHome!=null)S.autoHome=os.autoHome;if(os.voice)S.voices={en:os.voice}}}}catch(e){}
+  if(o&&o.boards&&o.boards.home){B=migrate(o.boards);const os=o.settings||{};if(os.rate)S.rate=os.rate;if(os.guard!=null)S.guard=os.guard;if(os.autoHome!=null)S.autoHome=os.autoHome;if(os.voice)S.voices={en:os.voice};S.onboarded=true}}}catch(e){}
 if(!B)B=defaults();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({boards:B,settings:S}))}catch(e){toast('Could not save on this device. Try a smaller photo.')}};
 
@@ -333,7 +338,7 @@ const $=id=>document.getElementById(id);
 const grid=$('grid'),words=$('words'),hint=$('hint'),strip=$('strip'),lock=$('lock'),care=$('care'),ed=$('ed'),st=$('st'),ob=$('ob');
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const VT=document.documentElement.getAttribute('data-theme');
-let cur='home',sent=[],editing=false,last=0,ei=-1,draft=null,resetArm=false,tt,downAt=0,downI=-1,step=0;
+let cur='home',sent=[],editing=false,last=-1e9,ei=-1,draft=null,resetArm=false,tt,downAt=0,downI=-1,step=0;
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2800)}
 const langOf=c=>LANGS.find(x=>x.c===c)||LANGS[0];
 const langName=c=>{const l=langOf(c);return l.e?`${l.n} (${l.e})`:l.n};
@@ -514,6 +519,8 @@ $('obskip').addEventListener('click',finishOb);
 window.tbBack=()=>{if(ed.open){ed.close();return}if(st.open){st.close();return}if(!ob.hidden){if(step>0){step--;showStep()}return}if(cur!=='home'){cur='home';render()}};
 applyLook();render();renderSent();
 if(!S.onboarded)openOb();
+// Installable web version: cache for offline use (not in the Android app, which loads from file://)
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body></html>

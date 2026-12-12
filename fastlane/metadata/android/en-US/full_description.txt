@@ -1,0 +1,20 @@
+Talk Board is a free communication board (AAC) for children who are non-speaking or minimally speaking, including many autistic children. Tap a picture button and the tablet says the word out loud. Tap several and they build a sentence in the bar at the top; tap the bar to say it all.
+
+Made to be calm and predictable:
+- Every button stays in the same place, so children can learn where words are by muscle memory.
+- Starts with a small set of core words (want, more, help, stop, all done) and grows to 40 buttons plus folders for feelings, food, people, places and play.
+- Colour-coded by word type, or plain, or high contrast. No animations, no sudden sounds, no ads.
+
+In your language:
+- English, Hindi, Tamil, Telugu, Kannada and Malayalam, with an optional second language under each word.
+- Uses the voices installed on your device. Install your language's voice under Settings, System, Languages, Text-to-speech.
+- The translations are a starting point. Please check them with a native speaker and edit any word.
+
+Made for families and therapists:
+- A first-run setup helps you choose language, voice, board size and look.
+- A caregiver lock (press and hold for 2 seconds) opens editing: change any word, add real photos of your child's own things, hide or add buttons.
+- Settings for label position, text size, colours, hold-to-select, ignoring accidental repeat taps, and backup and restore.
+
+Private by design: the app has no internet permission, no accounts, no ads and no tracking. Everything stays on the device.
+
+Talk Board is open source (MIT licence). It is a communication aid to be used together with a speech-language pathologist, not a replacement for therapy.

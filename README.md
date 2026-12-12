@@ -2,13 +2,16 @@
 
 An offline AAC board for children who are minimally speaking or non-speaking. It wraps `app/src/main/assets/index.html` in a full-screen WebView and speaks with Android's built-in text-to-speech engine.
 
-## Get an APK
+## Get the app
 
-**Option A: GitHub Actions (no local setup).** Push this folder to a GitHub repo. The *Build APK* workflow runs on every push. Open the run under **Actions** and download **TalkBoard-debug-apk**.
+- **Android APK:** download `TalkBoard.apk` from the [latest release](https://github.com/pranaykrpiyush/talkboard-aac/releases/latest) and open it on the tablet (allow "Install unknown apps" for your browser or file manager).
+- **Web version:** `https://pranaykrpiyush.github.io/talkboard-aac/` works offline and can be added to the home screen on Android and iPhone.
+- **Build it yourself:** open this folder in Android Studio, or run `./gradlew assembleDebug` (needs JDK 17 and the Android SDK). The APK is written to `app/build/outputs/apk/debug/`.
+- More ways to distribute it for free (Obtainium, F-Droid, IzzyOnDroid): see [PUBLISHING.md](PUBLISHING.md).
 
-**Option B: Android Studio.** Open this folder, let Gradle sync, then choose **Build > Build App Bundle(s) / APK(s) > Build APK(s)**. To build from the command line, run `./gradlew assembleDebug` (needs JDK 17 and the Android SDK). The APK is written to `app/build/outputs/apk/debug/`.
+## Tests
 
-To install it, copy the APK to the tablet and open it, allowing "Install unknown apps" for your file manager. If the tablet is connected by USB, `adb install app-debug.apk` also works.
+CI runs on every push: 27 end-to-end tests of the page in headless Chromium (`pytest tests/web`, needs `pip install playwright pytest && playwright install chromium`), and an instrumented test that runs the real Android app on an emulator (`./gradlew connectedDebugAndroidTest`). Pushing a tag such as `v0.4` builds the APK and publishes a release with the notes in `RELEASE_NOTES.md`.
 
 ## Signed releases
 
@@ -40,7 +43,7 @@ With the secrets set, each release has a signed `TalkBoard.apk` for sideloading 
 | Full-screen host, photo picker, Back-button handling | `MainActivity.java` |
 | Native speech bridge (`window.AndroidTTS`) | `Speech.java` |
 
-- **Offline:** the app has no INTERNET permission. The page falls back to the system font.
+- **Offline:** the app has no INTERNET permission and downloads nothing, not even fonts.
 - **Speech:** the app prefers an Indian English voice if one is installed. On the device, go to Settings > System > Languages > Text-to-speech and download the voices (including Tamil and Hindi) so they're available offline.
 - **Stable layout:** the screen is locked to landscape and system font scaling is ignored, so buttons never move.
 - **Back button:** it closes a dialog or returns to Home, but never exits the app. For a child, also turn on Android's **App pinning** (Settings > Security > App pinning) so the board stays on screen.
@@ -51,3 +54,7 @@ With the secrets set, each release has a signed `TalkBoard.apk` for sideloading 
 - Create a signing key and a signed release build (**Build > Generate Signed App Bundle**).
 - Move storage from localStorage to a real database (Room) with export/backup.
 - Replace emoji placeholders with ARASAAC symbols (CC BY-NC-SA, with attribution) bundled in `assets/`.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). Privacy policy: [PRIVACY.md](PRIVACY.md).

@@ -15,8 +15,9 @@ android {
         applicationId 'app.talkboard.aac'
         minSdk 26
         targetSdk 35
-        versionCode 3
-        versionName '0.3'
+        versionCode 4
+        versionName '0.4'
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
 
     signingConfigs {
@@ -45,4 +46,10 @@ android {
     }
 }
 
-// No third-party dependencies: the app is a WebView plus Android's built-in text-to-speech.
+// The app itself has no third-party dependencies: it is a WebView plus Android's built-in text-to-speech.
+// These are used only by the emulator tests and are not part of the APK.
+dependencies {
+    androidTestImplementation 'androidx.test:core:1.6.1'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+}
