@@ -133,18 +133,21 @@ jobs:
             TalkBoard.aab
           if-no-files-found: ignore
 
-      # A release is published only for version tags such as v0.4, with notes from RELEASE_NOTES.md.
-      - name: Publish release
-        if: startsWith(github.ref, 'refs/tags/v')
+      # A release is created the first time a version appears (bump versionName in app/build.gradle).
+      # Notes come from RELEASE_NOTES.md. If the release already exists, nothing happens.
+      - name: Publish release for a new version
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
           SIGNED: ${{ steps.key.outputs.signed }}
-          TAG: ${{ github.ref_name }}
         run: |
+          VERSION=$(grep -oP "versionName '\K[^']+" app/build.gradle)
+          TAG="v$VERSION"
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "Release $TAG already exists, nothing to publish."; exit 0; fi
           FILES="TalkBoard.apk"
           [ -f TalkBoard.aab ] && FILES="$FILES TalkBoard.aab"
           { cat RELEASE_NOTES.md; echo;
             if [ "$SIGNED" = "true" ]; then echo "Signed with the project's release key. TalkBoard.aab is for the Play Store.";
             else echo "**Note:** this APK is debug-signed. Each debug build uses a different key, so uninstall any older version before installing it."; fi
           } > notes.md
-          gh release create "$TAG" $FILES --title "Talk Board ${TAG#v}" --notes-file notes.md --latest
+          gh release create "$TAG" $FILES --target "$GITHUB_SHA" --title "Talk Board $VERSION" --notes-file notes.md --latest

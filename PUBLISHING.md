@@ -6,7 +6,7 @@ The privacy policy URL that stores ask for is `https://github.com/pranaykrpiyush
 
 ## 1. Direct APK from GitHub releases
 
-Tag a version (`git tag v0.4 && git push origin v0.4`) and CI publishes a release with `TalkBoard.apk` and these notes. Share `https://github.com/pranaykrpiyush/talkboard-aac/releases/latest`. Add the release signing secrets first (see the README), so updates install over earlier versions.
+Bump `versionName` and `versionCode` in `app/build.gradle`, update `RELEASE_NOTES.md` and push to `main`: CI publishes a release (and its `v` tag) with `TalkBoard.apk` and the notes. Share `https://github.com/pranaykrpiyush/talkboard-aac/releases/latest`. Add the release signing secrets first (see the README), so updates install over earlier versions.
 
 ## 2. Obtainium (no submission needed)
 
@@ -24,7 +24,7 @@ Free repository for open-source apps ([policy](https://izzyondroid.org/docs/gene
 
 The main open-source store ([policy](https://f-droid.org/docs/Inclusion_Policy/), [quick start](https://f-droid.org/docs/Submitting_to_F-Droid_Quick_Start_Guide/)). F-Droid builds the app from source and signs it with its own key, so your signing key doesn't matter there.
 
-1. Tag the release (`v0.4`).
+1. Make sure the release (`v0.4`) exists. CI creates it.
 2. Fork https://gitlab.com/fdroid/fdroiddata.
 3. Copy `fdroid/app.talkboard.aac.yml` to `metadata/app.talkboard.aac.yml` in your fork, on a branch named `app.talkboard.aac`.
 4. Run `fdroid lint app.talkboard.aac` and `fdroid build -v -l app.talkboard.aac` locally if you can.
@@ -41,7 +41,7 @@ Possible snags: F-Droid's scanner may object to `gradle/wrapper/gradle-wrapper.j
 
 ## Recommended order
 
-1. Add the signing secrets, tag `v0.4`.
+1. Add the signing secrets.
 2. Share the Obtainium / GitHub release link with the first families and therapists.
 3. Apply to F-Droid, and to IzzyOnDroid if you are comfortable with its AI policy.
 4. Consider Google Play last, if you decide the US$25 is worth the wider reach.

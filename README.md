@@ -10,7 +10,7 @@ An offline AAC board for children who are minimally speaking or non-speaking. It
 
 ## Tests
 
-CI runs on every push: end-to-end tests of the page in headless Chromium (`pytest tests/web`, needs `pip install playwright pytest && playwright install chromium`), and an instrumented test that runs the real Android app on an emulator (`./gradlew connectedDebugAndroidTest`). Pushing a tag such as `v0.4` builds the APK and publishes a release with the notes in `RELEASE_NOTES.md`.
+CI runs on every push: end-to-end tests of the page in headless Chromium (`pytest tests/web`, needs `pip install playwright pytest && playwright install chromium`), and an instrumented test that runs the real Android app on an emulator (`./gradlew connectedDebugAndroidTest`). When `versionName` in `app/build.gradle` has no release yet, CI builds the APK and publishes a release with the notes in `RELEASE_NOTES.md`.
 
 ## Signed releases
 
