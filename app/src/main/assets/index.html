@@ -2,12 +2,6 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Talk Board AAC</title>
-<meta name="theme-color" content="#1b5fd1">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
 <style>
 /* VOICE: calm and quiet; a child's tool, with no decoration
    IDEA: a laminated communication book whose colour-coded cards never move
@@ -519,8 +513,6 @@ $('obskip').addEventListener('click',finishOb);
 window.tbBack=()=>{if(ed.open){ed.close();return}if(st.open){st.close();return}if(!ob.hidden){if(step>0){step--;showStep()}return}if(cur!=='home'){cur='home';render()}};
 applyLook();render();renderSent();
 if(!S.onboarded)openOb();
-// Installable web version: cache for offline use (not in the Android app, which loads from file://)
-if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body></html>

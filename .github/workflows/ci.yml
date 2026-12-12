@@ -45,10 +45,7 @@ jobs:
           arch: x86_64
           target: google_apis
           disable-animations: true
-          script: |
-            chmod +x gradlew
-            ./gradlew connectedDebugAndroidTest --no-daemon
-            adb pull /sdcard/Android/data/app.talkboard.aac/files/emulator-screenshot.png emulator-screenshot.png || true
+          script: bash scripts/emulator-test.sh
       - name: Summarise failures
         if: failure()
         run: |

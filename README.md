@@ -5,13 +5,12 @@ An offline AAC board for children who are minimally speaking or non-speaking. It
 ## Get the app
 
 - **Android APK:** download `TalkBoard.apk` from the [latest release](https://github.com/pranaykrpiyush/talkboard-aac/releases/latest) and open it on the tablet (allow "Install unknown apps" for your browser or file manager).
-- **Web version:** `https://pranaykrpiyush.github.io/talkboard-aac/` works offline and can be added to the home screen on Android and iPhone.
 - **Build it yourself:** open this folder in Android Studio, or run `./gradlew assembleDebug` (needs JDK 17 and the Android SDK). The APK is written to `app/build/outputs/apk/debug/`.
 - More ways to distribute it for free (Obtainium, F-Droid, IzzyOnDroid): see [PUBLISHING.md](PUBLISHING.md).
 
 ## Tests
 
-CI runs on every push: 27 end-to-end tests of the page in headless Chromium (`pytest tests/web`, needs `pip install playwright pytest && playwright install chromium`), and an instrumented test that runs the real Android app on an emulator (`./gradlew connectedDebugAndroidTest`). Pushing a tag such as `v0.4` builds the APK and publishes a release with the notes in `RELEASE_NOTES.md`.
+CI runs on every push: end-to-end tests of the page in headless Chromium (`pytest tests/web`, needs `pip install playwright pytest && playwright install chromium`), and an instrumented test that runs the real Android app on an emulator (`./gradlew connectedDebugAndroidTest`). Pushing a tag such as `v0.4` builds the APK and publishes a release with the notes in `RELEASE_NOTES.md`.
 
 ## Signed releases
 
@@ -39,7 +38,7 @@ With the secrets set, each release has a signed `TalkBoard.apk` for sideloading 
 
 | Piece | File |
 |---|---|
-| The board UI (same page as the web version) | `app/src/main/assets/index.html` |
+| The board UI (one HTML page) | `app/src/main/assets/index.html` |
 | Full-screen host, photo picker, Back-button handling | `MainActivity.java` |
 | Native speech bridge (`window.AndroidTTS`) | `Speech.java` |
 
